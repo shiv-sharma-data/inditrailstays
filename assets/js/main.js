@@ -40,12 +40,15 @@
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     insta: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
     airbnb: '<path d="M12 17.5c-1.7-2.2-4.5-6-4.5-8a4.5 4.5 0 0 1 9 0c0 2-2.8 5.8-4.5 8z"/><path d="M12 17.5c1.6 2.3 4.4 3.6 6.2 2.2 1.8-1.4 1.3-3.6.3-5.8L14.3 5.4a2.6 2.6 0 0 0-4.6 0L5.5 13.9c-1 2.2-1.5 4.4.3 5.8 1.8 1.4 4.6.1 6.2-2.2z"/>',
+    paw: '<ellipse cx="12" cy="16.5" rx="4.2" ry="3.6"/><ellipse cx="6" cy="10.8" rx="1.8" ry="2.3"/><ellipse cx="10" cy="6.8" rx="1.8" ry="2.4"/><ellipse cx="14" cy="6.8" rx="1.8" ry="2.4"/><ellipse cx="18" cy="10.8" rx="1.8" ry="2.3"/>',
   };
+  var PAW = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + P.paw + "</svg>";
+  function petsLabel(n) { return n > 1 ? "Up to " + n + " pets" : "1 pet welcome"; }
   var WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
   function ico(name) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || P.check) + "</svg>"; }
   function amenityIcon(a) {
     a = a.toLowerCase();
-    if (/jacuzzi|tub/.test(a)) return "tub"; if (/garden|patio|roof|green/.test(a)) return "leaf";
+    if (/pet/.test(a)) return "paw"; if (/jacuzzi|tub/.test(a)) return "tub"; if (/garden|patio|roof|green/.test(a)) return "leaf";
     if (/wi-?fi/.test(a)) return "wifi"; if (/air/.test(a)) return "snow"; if (/projector|theatre|screen/.test(a)) return "film";
     if (/tv/.test(a)) return "tv"; if (/fridge/.test(a)) return "fridge"; if (/micro/.test(a)) return "micro";
     if (/kitchen/.test(a)) return "kitchen"; if (/sofa|lounge/.test(a)) return "sofa"; return "check";
@@ -72,7 +75,7 @@
     var el = $("#header"); if (!el) return;
     var links = [["index.html#stays", "Stays"], ["index.html#experience", "Experience"], ["index.html#location", "Location"], ["index.html#faq", "FAQ"]];
     el.className = "header" + (el.dataset.solid ? " solid" : "");
-    el.innerHTML = '<div class="wrap"><a class="brand" href="index.html" aria-label="IndiTrail Stays home"><img src="assets/img/brand/logo.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
+    el.innerHTML = '<div class="wrap"><a class="brand" href="index.html" aria-label="IndiTrail Stays home"><img src="assets/img/brand/logo-160.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
       '<nav class="nav" id="nav">' + links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("") +
       '<a class="btn btn-sm" href="index.html#stays">Book a stay</a></nav>' +
       '<button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>';
@@ -97,7 +100,7 @@
     if (S.instagram) contact.push(row("insta", '<a href="' + S.instagram + '" target="_blank" rel="noopener">@' + esc(S.instagram.replace(/\/+$/, "").split("/").pop()) + "</a>"));
     contact.push('<li><a href="' + S.airbnbHost + '" target="_blank" rel="noopener">Our Airbnb profile</a></li>');
     el.className = "footer";
-    el.innerHTML = '<div class="wrap"><div class="foot-grid"><div><a class="brand" href="index.html"><img src="assets/img/brand/logo.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
+    el.innerHTML = '<div class="wrap"><div class="foot-grid"><div><a class="brand" href="index.html"><img src="assets/img/brand/logo-160.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
       "<p>" + esc(S.tagline) + ". Three private retreats in " + esc(S.area) + ".</p></div>" +
       "<div><h4>Our stays</h4><ul>" + STAYS.map(function (s) { return '<li><a href="' + s.slug + '.html">' + esc(s.short) + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>Get in touch</h4><ul>" + contact.join("") + "</ul></div></div>" +
@@ -142,7 +145,8 @@
       var n = Math.min(count(s.slug), 5), imgs = "";
       for (var k = 1; k <= n; k++) imgs += '<img src="' + img(s.slug, k, true) + '" alt="' + (k === 1 ? esc(s.name) : "") + '" loading="lazy" decoding="async">';
       return '<article class="stay-card reveal" style="--d:' + i * 0.12 + 's"><a class="stay-media" href="' + s.slug + '.html" aria-label="' + esc(s.name) + '">' + imgs +
-        '<span class="stay-tag">' + ico("tub") + esc(s.signature) + '</span><span class="stay-count">' + ico("camera") + count(s.slug) + " photos</span></a>" +
+        '<span class="stay-tag">' + ico("tub") + esc(s.signature) + '</span>' + (s.pets ? '<span class="pet-tag" title="' + petsLabel(s.pets) + '">' + PAW + "Pet-friendly</span>" : "") +
+        '<span class="stay-count">' + ico("camera") + count(s.slug) + " photos</span></a>" +
         '<div class="stay-body"><span class="loc">' + ico("pin") + esc(s.locality) + "</span><h3>" + esc(s.short) + "</h3><p>" + esc(s.intro) + "</p>" + factsHTML(s) +
         '<div class="stay-actions"><a class="btn btn-ghost btn-sm" href="' + s.slug + '.html">View stay</a><a class="btn btn-sm" href="' + s.airbnb + '" target="_blank" rel="noopener">Book on Airbnb</a></div></div></article>';
     }).join("");
@@ -155,6 +159,13 @@
       });
       card.addEventListener("mouseleave", function () { clearInterval(t); imgs[i].classList.remove("show"); i = 0; });
     });
+
+    // Pet-friendly section: one chip per stay with its pet limit
+    var pets = $("#pet-stays");
+    if (pets) pets.innerHTML = STAYS.filter(function (s) { return s.pets; }).map(function (s, i) {
+      return '<a class="pet-chip reveal" style="--d:' + (0.15 + i * 0.1) + 's" href="' + s.slug + '.html"><img src="' + img(s.slug, 1, true) + '" alt="" loading="lazy">' +
+        "<span><b>" + esc(s.short) + "</b><small>" + PAW + petsLabel(s.pets) + "</small></span></a>";
+    }).join("");
 
     var occ = $("#occasions");
     if (occ) occ.innerHTML = S.occasions.map(function (o, i) {
@@ -206,18 +217,21 @@
       '<div class="reveal"><p class="big">' + esc(s.intro) + "</p></div>" +
       '<div class="reveal"><h2>The space</h2>' + s.description.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
       '<div class="reveal"><h2>Highlights</h2><div class="hl-grid">' + s.highlights.map(function (h) { return '<div class="hl">' + ico("check") + "<span>" + esc(h) + "</span></div>"; }).join("") + "</div></div>" +
-      '<div class="reveal"><h2>What this place offers</h2><ul class="am-list">' + s.amenities.map(function (a) { return "<li>" + ico(amenityIcon(a)) + esc(a) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="reveal"><h2>What this place offers</h2><ul class="am-list">' + s.amenities.concat(s.pets ? ["Pets allowed"] : []).map(function (a) { var k = amenityIcon(a); return "<li>" + (k === "paw" ? PAW : ico(k)) + esc(a) + "</li>"; }).join("") + "</ul></div>" +
+      (s.pets ? '<div class="pet-banner reveal"><span class="pet-emoji" aria-hidden="true">🐶</span><div><h3>Fur babies welcome 🐾</h3><p>' + esc(s.short) + " is pet-friendly: " + petsLabel(s.pets).toLowerCase() +
+        . Just add your pet when you book on Airbnb and bring the whole family along.</p></div></div>" : "") +
       '<div><h2 class="reveal">Photo gallery <small style="font:500 16px var(--body);color:var(--muted)">' + n + ' photos</small></h2><div class="gallery" id="gallery">' + gallery + "</div></div>" +
       '<div class="reveal"><h2>Where you\'ll be</h2><p>' + esc(s.locality) + ", Gurugram, close to Cyber Hub, Golf Course Road and Galleria Market. The exact address is shared after booking.</p></div>" +
       '</div><aside class="book-card"><h3>' + esc(s.short) + '</h3><p class="sub">' + esc(s.type) + " · " + esc(s.locality) + "</p>" +
       (s.reviews ? '<a class="reviews-pill" href="' + s.airbnb + '#reviews" target="_blank" rel="noopener">' + ico("star") + s.reviews + " guest reviews on Airbnb</a>" : "") +
+      (s.pets ? '<span class="reviews-pill pet-pill">' + PAW + "Pet-friendly · " + petsLabel(s.pets).toLowerCase() + "</span>" : "") +
       factsHTML(s) + bookButtons(s) + '<p class="note">Live prices & availability on Airbnb</p></aside></div></section>' +
       '<section class="section stays-bg"><div class="wrap"><div class="section-head"><span class="eyebrow">More from IndiTrail</span><h2>You might also love</h2></div><div class="more-grid">' +
       others.map(function (o, i) {
-        return '<article class="stay-card reveal" style="--d:' + i * 0.1 + 's"><a class="stay-media" href="' + o.slug + '.html" style="aspect-ratio:16/10"><img src="' + img(o.slug, 1, true) + '" alt="' + esc(o.name) + '" loading="lazy"><span class="stay-tag">' + ico("tub") + esc(o.signature) + "</span></a>" +
+        return '<article class="stay-card reveal" style="--d:' + i * 0.1 + 's"><a class="stay-media" href="' + o.slug + '.html" style="aspect-ratio:16/10"><img src="' + img(o.slug, 1, true) + '" alt="' + esc(o.name) + '" loading="lazy"><span class="stay-tag">' + ico("tub") + esc(o.signature) + "</span>" + (o.pets ? '<span class="pet-tag">' + PAW + "Pet-friendly</span>" : "") + "</a>" +
           '<div class="stay-body"><h3>' + esc(o.short) + "</h3>" + factsHTML(o) + '<div class="stay-actions"><a class="btn btn-ghost btn-sm" href="' + o.slug + '.html">View stay ' + ico("arrow") + "</a></div></div></article>";
       }).join("") + "</div></div></section>" +
-      '<div class="mobile-book"><div><b>' + esc(s.short) + "</b><small>" + s.guests + " guests · private jacuzzi</small></div>" +
+      '<div class="mobile-book"><div><b>' + esc(s.short) + "</b><small>" + s.guests + " guests · private jacuzzi" + (s.pets ? " · 🐾 pets ok" : "") + "</small></div>" +
       '<a class="btn btn-sm" href="' + s.airbnb + '" target="_blank" rel="noopener">Book on Airbnb</a></div>';
 
     // Hero parallax

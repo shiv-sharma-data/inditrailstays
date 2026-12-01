@@ -39,6 +39,7 @@ window.SITE = {
     { q: "How do I book?", a: "Tap \"Book on Airbnb\" on any stay to see live prices and availability, and book securely through Airbnb." },
     { q: "Where exactly are you?", a: "All three stays are in Sushant Lok, Gurugram, close to Cyber Hub, Golf Course Road and Galleria Market. The exact address is shared after booking." },
     { q: "Can we celebrate a special occasion?", a: "Absolutely. Our stays are loved for birthdays, anniversaries and proposals. Message us before you arrive and we'll help make it memorable." },
+    { q: "Can I bring my pet?", a: "Yes! All three stays are pet-friendly. SunLuxe welcomes up to 2 pets, and SkyLuxe and the Cinema Suite welcome 1. Just add your pet when booking on Airbnb, and feel free to WhatsApp us with any questions." },
   ],
 };
 
@@ -56,6 +57,7 @@ window.STAYS = [
     type: "Entire apartment",
     guests: 4, bedrooms: 1, beds: 1, baths: 1,
     reviews: 25,
+    pets: 1,             // max pets allowed (0 = no pets)
     airbnb: "https://www.airbnb.co.uk/rooms/1331838859775923183",
     intro: "Experience a unique private open-sky jacuzzi in Gurgaon, perfect for staycations and weekend escapes, with every comfort and a prime location.",
     description: [
@@ -79,6 +81,7 @@ window.STAYS = [
     type: "Entire rental unit",
     guests: 4, bedrooms: 1, beds: 1, baths: 1,
     reviews: 21,
+    pets: 2,
     airbnb: "https://www.airbnb.co.uk/rooms/1728821363204844421",
     intro: "Escape to a one-of-a-kind private sundeck with an outdoor jacuzzi, cozy lounge seating and lush greenery: the perfect getaway with complete privacy.",
     description: [
@@ -102,6 +105,7 @@ window.STAYS = [
     type: "Entire apartment",
     guests: 3, bedrooms: 1, beds: 1, baths: 1,
     reviews: 8,
+    pets: 1,
     airbnb: "https://www.airbnb.co.uk/rooms/1732428783916264615",
     intro: "A stylish private retreat designed for the perfect staycation: a spacious heated jacuzzi, your own home theatre and a cozy, luxurious space made for couples and special occasions.",
     description: [
