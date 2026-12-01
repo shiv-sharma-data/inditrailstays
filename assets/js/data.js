@@ -12,10 +12,10 @@ window.SITE = {
   area: "Sushant Lok, Gurugram, Haryana",
 
   // ---- Contact (fill these in; empty = hidden) ----
-  whatsapp: "",        // full number with country code, digits only, e.g. "919876543210"
-  phone: "",           // shown as text, e.g. "+91 98765 43210"
-  email: "",           // e.g. "hello@inditrailstays.com"
-  instagram: "",       // full link, e.g. "https://instagram.com/inditrailstays"
+  whatsapp: "919599930092",                                // country code + number, digits only
+  phone: "+91 95999 30092",                                // shown as written
+  email: "IndiTrail.in@gmail.com",
+  instagram: "https://www.instagram.com/inditrailstays/",
 
   airbnbHost: "https://www.airbnb.co.uk/users/show/138847156",
 

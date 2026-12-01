@@ -90,10 +90,11 @@
   function footer() {
     var el = $("#footer"); if (!el) return;
     var contact = [];
-    if (S.whatsapp) contact.push('<li><a href="' + waLink("Hi IndiTrail Stays!") + '" target="_blank" rel="noopener">WhatsApp</a></li>');
-    if (S.phone) contact.push("<li>" + esc(S.phone) + "</li>");
-    if (S.email) contact.push("<li>" + esc(S.email) + "</li>");
-    if (S.instagram) contact.push('<li><a href="' + S.instagram + '" target="_blank" rel="noopener">Instagram</a></li>');
+    var row = function (icon, inner) { return '<li class="ci">' + ico(icon) + inner + "</li>"; };
+    if (S.phone) contact.push(row("phone", '<a href="tel:' + S.phone.replace(/[^\d+]/g, "") + '">' + esc(S.phone) + "</a>"));
+    if (S.whatsapp) contact.push('<li class="ci">' + WA + '<a href="' + waLink("Hi IndiTrail Stays!") + '" target="_blank" rel="noopener">WhatsApp us</a></li>');
+    if (S.email) contact.push(row("mail", '<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>"));
+    if (S.instagram) contact.push(row("insta", '<a href="' + S.instagram + '" target="_blank" rel="noopener">@' + esc(S.instagram.replace(/\/+$/, "").split("/").pop()) + "</a>"));
     contact.push('<li><a href="' + S.airbnbHost + '" target="_blank" rel="noopener">Our Airbnb profile</a></li>');
     el.className = "footer";
     el.innerHTML = '<div class="wrap"><div class="foot-grid"><div><a class="brand" href="index.html"><img src="assets/img/brand/logo.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
