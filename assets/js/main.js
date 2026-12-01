@@ -73,7 +73,7 @@
   /* ---------- Shared header / footer ---------- */
   function header(active) {
     var el = $("#header"); if (!el) return;
-    var links = [["index.html#stays", "Stays"], ["index.html#experience", "Experience"], ["index.html#location", "Location"], ["index.html#faq", "FAQ"]];
+    var links = [["index.html#stays", "Stays"], ["index.html#experience", "Experience"], ["index.html#reviews", "Reviews"], ["index.html#location", "Location"], ["index.html#faq", "FAQ"]];
     el.className = "header" + (el.dataset.solid ? " solid" : "");
     el.innerHTML = '<div class="wrap"><a class="brand" href="index.html" aria-label="IndiTrail Stays home"><img src="assets/img/brand/logo-160.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
       '<nav class="nav" id="nav">' + links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("") +
@@ -167,6 +167,23 @@
         "<span><b>" + esc(s.short) + "</b><small>" + PAW + petsLabel(s.pets) + "</small></span></a>";
     }).join("");
 
+    // Guest reviews
+    var rc = $("#review-cards");
+    if (rc && S.reviews && S.reviews.length) {
+      var tones = ["#6e4619", "#a86f2e", "#2f4a3a", "#8a5a2b", "#5c4a36"];
+      rc.innerHTML = S.reviews.map(function (r, i) {
+        var stars = ""; for (var k = 0; k < 5; k++) stars += '<span class="' + (k < r.stars ? "on" : "") + '" style="--s:' + (k * 0.08 + 0.3) + 's">★</span>';
+        return '<figure class="review-card reveal' + (i === 0 ? " featured" : "") + '" style="--d:' + i * 0.12 + 's">' +
+          '<div class="rv-stars" aria-label="' + r.stars + ' out of 5 stars">' + stars + "</div>" +
+          "<blockquote>" + esc(r.text) + "</blockquote>" +
+          '<figcaption><span class="rv-avatar" style="background:' + tones[i % tones.length] + '">' + esc(r.name.charAt(0)) + "</span>" +
+          "<span><b>" + esc(r.name) + "</b><small>" + (r.source === "google" ? "Google review" : "Airbnb review") + "</small></span>" +
+          (r.source === "google" ? '<svg class="rv-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>' : "") +
+          "</figcaption></figure>";
+      }).join("");
+      ["#g-read", "#g-write"].forEach(function (id) { var a = $(id); if (a) a.href = S.googleProfile; });
+    } else if ($("#reviews")) { $("#reviews").hidden = true; }
+
     var occ = $("#occasions");
     if (occ) occ.innerHTML = S.occasions.map(function (o, i) {
       return '<div class="occ reveal" style="--d:' + i * 0.1 + 's"><div class="ico">' + ico(o.icon) + "</div><h3>" + esc(o.title) + "</h3><p>" + esc(o.text) + "</p></div>";
@@ -219,7 +236,9 @@
       '<div class="reveal"><h2>Highlights</h2><div class="hl-grid">' + s.highlights.map(function (h) { return '<div class="hl">' + ico("check") + "<span>" + esc(h) + "</span></div>"; }).join("") + "</div></div>" +
       '<div class="reveal"><h2>What this place offers</h2><ul class="am-list">' + s.amenities.concat(s.pets ? ["Pets allowed"] : []).map(function (a) { var k = amenityIcon(a); return "<li>" + (k === "paw" ? PAW : ico(k)) + esc(a) + "</li>"; }).join("") + "</ul></div>" +
       (s.pets ? '<div class="pet-banner reveal"><span class="pet-emoji" aria-hidden="true">🐶</span><div><h3>Fur babies welcome 🐾</h3><p>' + esc(s.short) + " is pet-friendly: " + petsLabel(s.pets).toLowerCase() +
-        . Just add your pet when you book on Airbnb and bring the whole family along.</p></div></div>" : "") +
+        ". Just add your pet when you book on Airbnb and bring the whole family along.</p></div></div>" : "") +
+      (function () { var rs = (S.reviews || []).filter(function (r) { return r.stay === slug; }); if (!rs.length) return "";
+        return '<div class="reveal"><h2>What guests say</h2><div class="stay-reviews">' + rs.map(function (r) { return '<figure class="review-card"><div class="rv-stars">' + new Array(r.stars + 1).join('<span class="on">★</span>') + '</div><blockquote>' + esc(r.text) + '</blockquote><figcaption><b>' + esc(r.name) + '</b></figcaption></figure>'; }).join('') + '</div></div>'; })() +
       '<div><h2 class="reveal">Photo gallery <small style="font:500 16px var(--body);color:var(--muted)">' + n + ' photos</small></h2><div class="gallery" id="gallery">' + gallery + "</div></div>" +
       '<div class="reveal"><h2>Where you\'ll be</h2><p>' + esc(s.locality) + ", Gurugram, close to Cyber Hub, Golf Course Road and Galleria Market. The exact address is shared after booking.</p></div>" +
       '</div><aside class="book-card"><h3>' + esc(s.short) + '</h3><p class="sub">' + esc(s.type) + " · " + esc(s.locality) + "</p>" +

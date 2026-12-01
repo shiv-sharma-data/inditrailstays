@@ -18,6 +18,15 @@ window.SITE = {
   instagram: "https://www.instagram.com/inditrailstays/",
 
   airbnbHost: "https://www.airbnb.co.uk/users/show/138847156",
+  googleProfile: "https://share.google/ctUtjt4gwGR6Y0eNj",   // our Google Maps listing
+
+  // ---- Guest reviews (copied from Google; add new ones at the top) ----
+  // stars: 1-5 · stay: optional slug ("skyluxe", "sunluxe", "cinema-suite") to also show it on that stay's page
+  reviews: [
+    { name: "Shilpi S.", stars: 5, source: "google", text: "Amazing place to stay if you just want to chill and explore the city. Eatery, clubs and local market all nearby. Would love to stay again when in city." },
+    { name: "Swati S.", stars: 5, source: "google", text: "Beautiful jacuzzi stays" },
+    { name: "Naresh S.", stars: 5, source: "google", text: "Very beautiful place for stay." },
+  ],
 
   // Places shown in the "Location" section
   nearby: [
