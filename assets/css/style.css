@@ -482,3 +482,4 @@ section { position: relative; }
   .review-card.featured { padding: 28px 24px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal .rv-stars span.on { transform: none; } }
+.review-card.featured .rv-avatar { background: var(--gold) !important; color: var(--rust-800); box-shadow: none; }
