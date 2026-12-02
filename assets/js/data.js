@@ -45,10 +45,10 @@ window.SITE = {
 
   faqs: [
     { q: "Are the jacuzzis private?", a: "Yes. Every stay is an entire apartment and the jacuzzi belongs to your stay alone; nothing is shared with other guests." },
-    { q: "How do I book?", a: "Tap \"Book on Airbnb\" on any stay to see live prices and availability, and book securely through Airbnb." },
+    { q: "How do I book?", a: "The easiest way is to book direct with us: tap \"Book direct on WhatsApp\", send your dates and number of guests, and we'll confirm availability and price. Prefer Airbnb? Every stay can also be booked there." },
     { q: "Where exactly are you?", a: "All three stays are in Sushant Lok, Gurugram, close to Cyber Hub, Golf Course Road and Galleria Market. The exact address is shared after booking." },
     { q: "Can we celebrate a special occasion?", a: "Absolutely. Our stays are loved for birthdays, anniversaries and proposals. Message us before you arrive and we'll help make it memorable." },
-    { q: "Can I bring my pet?", a: "Yes! All three stays are pet-friendly. SunLuxe welcomes up to 2 pets, and SkyLuxe and the Cinema Suite welcome 1. Just add your pet when booking on Airbnb, and feel free to WhatsApp us with any questions." },
+    { q: "Can I bring my pet?", a: "Yes! All three stays are pet-friendly. SunLuxe welcomes up to 2 pets, and SkyLuxe and the Cinema Suite welcome 1. Just mention your pet when you book, and feel free to WhatsApp us with any questions." },
   ],
 };
 

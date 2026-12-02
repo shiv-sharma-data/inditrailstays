@@ -63,10 +63,11 @@
     return '<div class="facts"><span>' + ico("users") + s.guests + " guests</span><span>" + ico("door") + s.bedrooms + " bedroom</span><span>" +
       ico("bed") + s.beds + " bed</span><span>" + ico("bath") + s.baths + " bath</span></div>";
   }
-  function bookButtons(s, cls) {
-    var h = '<a class="btn ' + (cls || "") + '" href="' + s.airbnb + '" target="_blank" rel="noopener">' + ico("airbnb") + "Book on Airbnb</a>";
-    var w = waLink("Hi IndiTrail Stays! I'm interested in " + s.name + ". Is it available for my dates?");
-    if (w) h += '<a class="btn btn-wa" href="' + w + '" target="_blank" rel="noopener">' + WA + "WhatsApp us</a>";
+  function bookMsg(s) { return "Hi IndiTrail Stays! I'd like to book " + s.name + " directly. Check-in: __ Check-out: __ Guests: __. Is it available?"; }
+  function bookButtons(s) {
+    var w = waLink(bookMsg(s)), h = "";
+    if (w) h += '<a class="btn btn-wa" href="' + w + '" target="_blank" rel="noopener">' + WA + "Book direct on WhatsApp</a>";
+    h += '<a class="btn btn-ghost btn-airbnb" href="' + s.airbnb + '" target="_blank" rel="noopener">' + ico("airbnb") + "Book on Airbnb</a>";
     return h;
   }
 
@@ -77,7 +78,7 @@
     el.className = "header" + (el.dataset.solid ? " solid" : "");
     el.innerHTML = '<div class="wrap"><a class="brand" href="index.html" aria-label="IndiTrail Stays home"><img src="assets/img/brand/logo-160.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
       '<nav class="nav" id="nav">' + links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("") +
-      '<a class="btn btn-sm" href="index.html#stays">Book a stay</a></nav>' +
+      (S.whatsapp ? '<a class="btn btn-sm btn-wa" href="' + waLink("Hi IndiTrail Stays! I'd like to book a stay directly. Check-in: __ Check-out: __ Guests: __") + '" target="_blank" rel="noopener">' + WA + "Book direct</a>" : '<a class="btn btn-sm" href="index.html#stays">Book a stay</a>') + "</nav>" +
       '<button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>';
     var btn = $(".menu-btn", el);
     btn.addEventListener("click", function () {
@@ -148,7 +149,8 @@
         '<span class="stay-tag">' + ico("tub") + esc(s.signature) + '</span>' + (s.pets ? '<span class="pet-tag" title="' + petsLabel(s.pets) + '">' + PAW + "Pet-friendly</span>" : "") +
         '<span class="stay-count">' + ico("camera") + count(s.slug) + " photos</span></a>" +
         '<div class="stay-body"><span class="loc">' + ico("pin") + esc(s.locality) + "</span><h3>" + esc(s.short) + "</h3><p>" + esc(s.intro) + "</p>" + factsHTML(s) +
-        '<div class="stay-actions"><a class="btn btn-ghost btn-sm" href="' + s.slug + '.html">View stay</a><a class="btn btn-sm" href="' + s.airbnb + '" target="_blank" rel="noopener">Book on Airbnb</a></div></div></article>';
+        '<div class="stay-actions"><a class="btn btn-ghost btn-sm" href="' + s.slug + '.html">View stay</a>' + (S.whatsapp ? '<a class="btn btn-sm btn-wa" href="' + waLink(bookMsg(s)) + '" target="_blank" rel="noopener">' + WA + "Book direct</a>" : "") + "</div>" +
+        '<a class="alt-book" href="' + s.airbnb + '" target="_blank" rel="noopener">or book on Airbnb ' + ico("arrow") + "</a></div></article>";
     }).join("");
     // Card hover slideshow
     $$(".stay-card").forEach(function (card) {
@@ -212,7 +214,7 @@
       return '<details class="reveal" style="--d:' + i * 0.06 + 's"' + (i === 0 ? " open" : "") + "><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>";
     }).join("");
 
-    var wa = waLink("Hi IndiTrail Stays! I'd like to know more about your stays.");
+    var wa = waLink("Hi IndiTrail Stays! I'd like to book a stay directly. Check-in: __ Check-out: __ Guests: __");
     $$("[data-wa]").forEach(function (a) { if (wa) { a.href = wa; } else { a.hidden = true; } });
   }
 
@@ -236,7 +238,7 @@
       '<div class="reveal"><h2>Highlights</h2><div class="hl-grid">' + s.highlights.map(function (h) { return '<div class="hl">' + ico("check") + "<span>" + esc(h) + "</span></div>"; }).join("") + "</div></div>" +
       '<div class="reveal"><h2>What this place offers</h2><ul class="am-list">' + s.amenities.concat(s.pets ? ["Pets allowed"] : []).map(function (a) { var k = amenityIcon(a); return "<li>" + (k === "paw" ? PAW : ico(k)) + esc(a) + "</li>"; }).join("") + "</ul></div>" +
       (s.pets ? '<div class="pet-banner reveal"><span class="pet-emoji" aria-hidden="true">🐶</span><div><h3>Fur babies welcome 🐾</h3><p>' + esc(s.short) + " is pet-friendly: " + petsLabel(s.pets).toLowerCase() +
-        ". Just add your pet when you book on Airbnb and bring the whole family along.</p></div></div>" : "") +
+        ". Just mention your pet when you book and bring the whole family along.</p></div></div>" : "") +
       (function () { var rs = (S.reviews || []).filter(function (r) { return r.stay === slug; }); if (!rs.length) return "";
         return '<div class="reveal"><h2>What guests say</h2><div class="stay-reviews">' + rs.map(function (r) { return '<figure class="review-card"><div class="rv-stars">' + new Array(r.stars + 1).join('<span class="on">★</span>') + '</div><blockquote>' + esc(r.text) + '</blockquote><figcaption><b>' + esc(r.name) + '</b></figcaption></figure>'; }).join('') + '</div></div>'; })() +
       '<div><h2 class="reveal">Photo gallery <small style="font:500 16px var(--body);color:var(--muted)">' + n + ' photos</small></h2><div class="gallery" id="gallery">' + gallery + "</div></div>" +
@@ -244,14 +246,15 @@
       '</div><aside class="book-card"><h3>' + esc(s.short) + '</h3><p class="sub">' + esc(s.type) + " · " + esc(s.locality) + "</p>" +
       (s.reviews ? '<a class="reviews-pill" href="' + s.airbnb + '#reviews" target="_blank" rel="noopener">' + ico("star") + s.reviews + " guest reviews on Airbnb</a>" : "") +
       (s.pets ? '<span class="reviews-pill pet-pill">' + PAW + "Pet-friendly · " + petsLabel(s.pets).toLowerCase() + "</span>" : "") +
-      factsHTML(s) + bookButtons(s) + '<p class="note">Live prices & availability on Airbnb</p></aside></div></section>' +
+      factsHTML(s) + '<p class="direct-tag">' + ico("check") + "Book direct with the host · quick replies</p>" + bookButtons(s) + '<p class="note">Prefer Airbnb? Live prices & availability are there too.</p></aside></div></section>' +
       '<section class="section stays-bg"><div class="wrap"><div class="section-head"><span class="eyebrow">More from IndiTrail</span><h2>You might also love</h2></div><div class="more-grid">' +
       others.map(function (o, i) {
         return '<article class="stay-card reveal" style="--d:' + i * 0.1 + 's"><a class="stay-media" href="' + o.slug + '.html" style="aspect-ratio:16/10"><img src="' + img(o.slug, 1, true) + '" alt="' + esc(o.name) + '" loading="lazy"><span class="stay-tag">' + ico("tub") + esc(o.signature) + "</span>" + (o.pets ? '<span class="pet-tag">' + PAW + "Pet-friendly</span>" : "") + "</a>" +
           '<div class="stay-body"><h3>' + esc(o.short) + "</h3>" + factsHTML(o) + '<div class="stay-actions"><a class="btn btn-ghost btn-sm" href="' + o.slug + '.html">View stay ' + ico("arrow") + "</a></div></div></article>";
       }).join("") + "</div></div></section>" +
       '<div class="mobile-book"><div><b>' + esc(s.short) + "</b><small>" + s.guests + " guests · private jacuzzi" + (s.pets ? " · 🐾 pets ok" : "") + "</small></div>" +
-      '<a class="btn btn-sm" href="' + s.airbnb + '" target="_blank" rel="noopener">Book on Airbnb</a></div>';
+      '<div class="mb-actions">' + (S.whatsapp ? '<a class="btn btn-sm btn-wa" href="' + waLink(bookMsg(s)) + '" target="_blank" rel="noopener">' + WA + "Book direct</a>" : "") +
+      '<a class="mb-airbnb" href="' + s.airbnb + '" target="_blank" rel="noopener">or Airbnb</a></div></div>';
 
     // Hero parallax
     var heroImg = $(".stay-hero > img");
