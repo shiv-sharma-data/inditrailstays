@@ -355,6 +355,8 @@ section { position: relative; }
   .nav { position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: center; gap: 26px; font: 600 28px/1 var(--head); background: var(--paper); color: var(--ink); clip-path: circle(0 at calc(100% - 42px) 42px); transition: clip-path .7s var(--ease); }
   .menu-open .nav { clip-path: circle(150% at calc(100% - 42px) 42px); }
   .menu-open .header { color: var(--ink); }
+  /* backdrop-filter on the scrolled header would trap the fixed full-screen menu inside the 68px bar */
+  .menu-open .header.solid { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
   .nav .btn { font: 600 17px/1 var(--body); }
   .menu-btn { display: block; }
   .intro, .loc-grid { grid-template-columns: 1fr; }
