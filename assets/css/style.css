@@ -357,6 +357,9 @@ section { position: relative; }
   .menu-open .header { color: var(--ink); }
   /* backdrop-filter on the scrolled header would trap the fixed full-screen menu inside the 68px bar */
   .menu-open .header.solid { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
+  /* Belt and braces: size the menu to the screen itself, so it can never shrink to the header bar */
+  .nav { inset: 0 auto auto 0; width: 100vw; height: 100vh; height: 100dvh; }
+  .menu-open { overflow: hidden; }
   .nav .btn { font: 600 17px/1 var(--body); }
   .menu-btn { display: block; }
   .intro, .loc-grid { grid-template-columns: 1fr; }

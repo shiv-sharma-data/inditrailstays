@@ -74,7 +74,7 @@
   /* ---------- Shared header / footer ---------- */
   function header(active) {
     var el = $("#header"); if (!el) return;
-    var links = [["index.html#stays", "Stays"], ["index.html#experience", "Experience"], ["index.html#reviews", "Reviews"], ["index.html#location", "Location"], ["index.html#faq", "FAQ"]];
+    var links = [["index.html#stays", "Stays"], ["index.html#experience", "Experience"], ["index.html#reviews", "Reviews"], ["index.html#location", "Location"], ["index.html#faq", "FAQ"], ["about.html", "About"]];
     el.className = "header" + (el.dataset.solid ? " solid" : "");
     el.innerHTML = '<div class="wrap"><a class="brand" href="index.html" aria-label="IndiTrail Stays home"><img src="assets/img/brand/logo-160.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
       '<nav class="nav" id="nav">' + links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("") +
@@ -103,7 +103,7 @@
     el.className = "footer";
     el.innerHTML = '<div class="wrap"><div class="foot-grid"><div><a class="brand" href="index.html"><img src="assets/img/brand/logo-160.png" alt="" width="46" height="46"><span>IndiTrail Stays<small>Gurugram</small></span></a>' +
       "<p>" + esc(S.tagline) + ". Three private retreats in " + esc(S.area) + ".</p></div>" +
-      "<div><h4>Our stays</h4><ul>" + STAYS.map(function (s) { return '<li><a href="' + s.slug + '.html">' + esc(s.short) + "</a></li>"; }).join("") + "</ul></div>" +
+      "<div><h4>Our stays</h4><ul>" + STAYS.map(function (s) { return '<li><a href="' + s.slug + '.html">' + esc(s.short) + "</a></li>"; }).join("") + '<li><a href="about.html">About us</a></li></ul></div>' +
       "<div><h4>Get in touch</h4><ul>" + contact.join("") + "</ul></div></div>" +
       '<div class="foot-bottom"><span>© ' + new Date().getFullYear() + " IndiTrail Stays</span><span>" + esc(S.area) + "</span></div></div>";
     if (S.whatsapp) {
@@ -328,7 +328,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     header();
     var slug = document.body.dataset.stay;
-    if (slug) stayPage(slug); else home();
+    if (slug) stayPage(slug); else if (document.body.dataset.page !== "about") home();
+    var wa = waLink("Hi IndiTrail Stays! I'd like to book a stay directly. Check-in: __ Check-out: __ Guests: __");
+    $$("[data-wa]").forEach(function (a) { if (wa) { a.href = wa; } else { a.hidden = true; } });
     footer();
     reveals();
     // Lift the logo curtain once the first hero photo is ready (max 1.2s wait).
