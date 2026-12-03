@@ -206,7 +206,7 @@
 
     var near = $("#nearby");
     if (near) near.innerHTML = "<ul>" + S.nearby.map(function (n, i) {
-      return '<li class="reveal" style="--d:' + i * 0.08 + 's"><span class="pin">' + ico("pin") + "</span><span><b>" + esc(n.name) + "</b><small>" + esc(n.note) + "</small></span></li>";
+      return '<li class="reveal" style="--d:' + i * 0.08 + 's"><span class="pin">' + ico("pin") + "</span><span><b>" + esc(n.name) + "</b><small>" + esc(n.note) + "</small></span>" + (n.dist ? '<span class="dist"><b>' + esc(n.dist) + "</b><small>" + esc(n.time) + "</small></span>" : "") + "</li>";
     }).join("") + "</ul>";
 
     var faq = $("#faq-list");

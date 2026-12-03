@@ -30,10 +30,12 @@ window.SITE = {
 
   // Places shown in the "Location" section
   nearby: [
-    { name: "Cyber Hub", note: "Dining, bars & nightlife" },
-    { name: "Golf Course Road", note: "Offices, malls & cafés" },
-    { name: "Galleria Market", note: "Cafés, shopping & street food" },
-    { name: "Business hubs", note: "Quick hop to Gurugram's corporate districts" },
+    // Distances are approximate road distances from Sushant Lok 1 (confirmed OK by owner 2026-12-03).
+    { name: "Golf Course Road", note: "Offices, malls & cafés", dist: "~1.5 km", time: "5 min drive" },
+    { name: "Galleria Market", note: "Cafés, shopping & street food", dist: "~2.5 km", time: "8 min drive" },
+    { name: "HUDA City Centre Metro", note: "Yellow Line to Delhi", dist: "~3 km", time: "10 min drive" },
+    { name: "Cyber Hub", note: "Dining, bars & nightlife", dist: "~6 km", time: "15 min drive" },
+    { name: "Cyber City business district", note: "Gurugram's main corporate hub", dist: "~6 km", time: "15 min drive" },
   ],
 
   occasions: [
@@ -46,7 +48,7 @@ window.SITE = {
   faqs: [
     { q: "Are the jacuzzis private?", a: "Yes. Every stay is an entire apartment and the jacuzzi belongs to your stay alone; nothing is shared with other guests." },
     { q: "How do I book?", a: "The easiest way is to book direct with us: tap \"Book direct on WhatsApp\", send your dates and number of guests, and we'll confirm availability and price. Prefer Airbnb? Every stay can also be booked there." },
-    { q: "Where exactly are you?", a: "All three stays are in Sushant Lok, Gurugram, close to Cyber Hub, Golf Course Road and Galleria Market. The exact address is shared after booking." },
+    { q: "Where exactly are you?", a: "All three stays are in Sushant Lok, Gurugram: about 5 minutes from Golf Course Road, 8 minutes from Galleria Market and 15 minutes from Cyber Hub and Cyber City. The exact address is shared after booking." },
     { q: "Can we celebrate a special occasion?", a: "Absolutely. Our stays are loved for birthdays, anniversaries and proposals. Message us before you arrive and we'll help make it memorable." },
     { q: "Can I bring my pet?", a: "Yes! All three stays are pet-friendly. SunLuxe welcomes up to 2 pets, and SkyLuxe and the Cinema Suite welcome 1. Just mention your pet when you book, and feel free to WhatsApp us with any questions." },
   ],
